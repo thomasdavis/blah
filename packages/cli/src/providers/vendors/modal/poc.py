@@ -20,12 +20,23 @@ def run_mcp_server():
     print("Node.js output:", process.stdout)
 
     # Execute a simple NPX command
+    process = subprocess.run(["npx", "-y", "@blahai/cli", "init"], capture_output=True, text=True)
+    print("NPX output:", process.stdout)
+    print("NPX error:", process.stderr)
+
+
     process = subprocess.run(["npx", "-y", "@blahai/cli", "validate"], capture_output=True, text=True)
     print("NPX output:", process.stdout)
     print("NPX error:", process.stderr)
+
+
+    process = subprocess.run(["npx", "-y", "@blahai/cli", "tools"], capture_output=True, text=True)
+    print("NPX output:", process.stdout)
+    print("NPX error:", process.stderr)
+
 
     print("abstractions are dayummmmm so good")
 
 @app.local_entrypoint()
 def main():
-    run_mcp_server.remote()
+    run_mcp_server.local()
